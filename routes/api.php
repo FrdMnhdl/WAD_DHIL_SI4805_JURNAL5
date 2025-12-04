@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============5================
      * dvd API routes
      */
+    Route::apiRresource('dvds', DvdController::class);
 
     /**
      * 
