@@ -17,7 +17,8 @@ class VinylController extends Controller
     {
         // ambil semua data vinyl
         // $vinyls = ....
-
+        $vinyls = vinyl::all();
+        return VinylResource::collection($vinyls);
         // return koleksi vinyl
         // return ....
     }
@@ -30,22 +31,29 @@ class VinylController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'required|string|max:255',
+            'artist' => 'required|string|max:255',
+            'year' => 'required|year|min:2025',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
+                'success' => false,
+                'errors' => $validator->errors()
+                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
         }
 
         // Buat data vinyl
         // $vinyl = ....
-
+        $vinyl = vinyl::create($validator->validated());
         // return vinyl yang dibuat sebagai resource
         // return ....
-
+        return (new VinylResource($vinyl))
+            ->additional(['message' => 'vinyl created successfully'])
+            ->response()
+            ->setStatuscode(201);
     }
 
     /**
@@ -56,9 +64,9 @@ class VinylController extends Controller
     {
         // Cari data vinyl berdasarkan ID
         // $vinyl = ....
-
+        $vinyl = vinyl::find($id);
         if (!$vinyl) {
-            return response()->json([
+            return response()->json(['message' => 'vinyl not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -66,6 +74,7 @@ class VinylController extends Controller
 
         // return vinyl sebagai resource
         // return ....
+        return new VinylResource($vinyl);
     }
 
     /**
@@ -76,14 +85,17 @@ class VinylController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'sometimes|required|string|max:255',
+            'artist' => 'sometimes|required|string|max:255',
+            'year' => 'sometimes|year|min:2025',
         ]);
 
         // Cari data vinyl berdasarkan ID
         // $vinyl = ....
+        $vinyl = vinyl::find($id);
 
         if (!$vinyl) {
-            return response()->json([
+            return response()->json(['message' => 'vinyl not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -92,6 +104,8 @@ class VinylController extends Controller
 
         if ($validator->fails()) {
             return response()->json([
+                'success' => false,
+                'errors' => $validator-errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
@@ -99,9 +113,13 @@ class VinylController extends Controller
 
         // Update data vinyl
         // $vinyl->....
-
+        $vinyl->update($validator->validated());
         // return vinyl yang diupdate sebagai resource
         // return ....
+        return (new VinylResource($vinyl))
+            ->additional(['message' => 'vinyl updated successfully'])
+            ->response()
+            ->setStatusCode(200);
     }
 
     /**
@@ -112,9 +130,9 @@ class VinylController extends Controller
     {
         // Cari data vinyl berdasarkan ID
         // $vinyl = ....
-
+        $vinyl = vinyl::find($id);
         if (!$vinyl) {
-            return response()->json([
+            return response()->json(['message' => 'vinyl not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -122,7 +140,8 @@ class VinylController extends Controller
 
         // Hapus data vinyl
         // $vinyl->....
-
+        $vinyl->delete();
+        return response()->json(['message' => 'vinyl deleted successfully'],200);
         // return message sukses
         // return ....
     }
