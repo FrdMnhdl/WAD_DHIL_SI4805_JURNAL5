@@ -39,6 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============6================
      * cassette API routes
      */
+    Route::apiResource('cassettes', CassetteResource::class);
 
     /**
      * ============7================
