@@ -14,8 +14,11 @@ class Vinyl extends Model
      * Define the table name and its attributes/columns
      * the attributes are title, artist, year
      */
+    
     protected $table = 'vinyls';
     protected $fillable = [
-
+        'title',
+        'artist',
+        'year',
     ];
 }
