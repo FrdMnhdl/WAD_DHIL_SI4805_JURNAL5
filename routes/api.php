@@ -54,6 +54,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============9================
      * dvd audios API routes
      */
+    Route::apiResource('dvdaudios', DvdaudioController::class);
 
 });
 
