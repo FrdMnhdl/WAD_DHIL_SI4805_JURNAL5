@@ -12,9 +12,18 @@ class DvdaudioController extends Controller
     /**
      * ===========1================
      * Buat fungsi index yang mengembalikan semua data dvdaudio
+     * @return array<string,
      */
     public function index()
     {
+        ['id' =>$this->id,
+        'title' =>$this->title,
+        'artist' =>$this->artist,
+        'year' =>$this->year,];
+
+        
+
+        
         // ambil semua data dvdaudio
         // $dvdaudios = ....
 
@@ -30,15 +39,27 @@ class DvdaudioController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
+           'title' => 'required|string|max:255',
+           'artist' => 'nullable|string',
+           'year' => 'required|integer|min:0',
             
         ]);
 
         if ($validator->fails()) {
             return response()->json([
+                'succes' => 'false',
+                'errors' => $validator->errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
         }
+        $item = Item::create($validtaor->validated());
+
+        return (new dvdaudioResource($item))
+        ->addtional(['message' => 'item create successfully'])
+        ->response()
+        ->setStatusCode(201);
+
 
         // Buat data dvdaudio
         // $dvdaudio = ....
@@ -59,8 +80,8 @@ class DvdaudioController extends Controller
 
         if (!$dvdaudio) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+                'succes' => 'false',
+                'errors' => $validator->errors()
             ], 404);
         }
 
@@ -84,16 +105,16 @@ class DvdaudioController extends Controller
 
         if (!$dvdaudio) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+              'succes' => 'false',
+            'errors' => $validator->errors()
             ], 404);
         }
 
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                'succes' => 'false',
+                'errors' => $validator->errors()
             ], 422);
         }
 
@@ -115,8 +136,8 @@ class DvdaudioController extends Controller
 
         if (!$dvdaudio) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+               'succes' => 'false',
+                'errors' => $validator->errors()
             ], 404);
         }
 

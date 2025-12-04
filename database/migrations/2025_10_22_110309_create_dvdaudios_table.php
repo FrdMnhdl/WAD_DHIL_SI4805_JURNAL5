@@ -11,12 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
+        
         /**
          * ===========1============
          * Define the table name and its attributes/columns and their data types
          * id, title, artist, year, timestamps
          */
         Schema::create('dvdaudios', function (Blueprint $table) {
+            $table->id();
+        $table->timestamps();
+        $table->string('title');
+        $table->string('artist');
+        $table->year('year');
         });
     }
 
